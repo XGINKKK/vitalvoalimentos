@@ -110,3 +110,34 @@
     @apply bg-background text-foreground;
   }
 }
+
+.animated-gradient {
+  background: linear-gradient(-45deg, hsl(var(--primary)), hsl(var(--accent)), #45b7d1, #ff6b6b);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: hsl(var(--primary-foreground)); }
+}
+.typewriter h1 {
+  overflow: hidden; 
+  border-right: .15em solid hsl(var(--primary-foreground));
+  white-space: nowrap;
+  margin: 0 auto; 
+  letter-spacing: .1em;
+  animation: 
+    typing 3.5s steps(40, end),
+    blink-caret .75s step-end infinite;
+}
