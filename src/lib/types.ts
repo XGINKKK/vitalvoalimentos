@@ -20,7 +20,7 @@ export type HeroContent = {
 export type WhoWeServeItem = {
   icon: LucideIcon;
   title: string;
-  description: string;
+  features: string[];
 };
 
 export type ProductLineItem = {

@@ -1,7 +1,8 @@
 import { whoWeServe } from '@/lib/constants';
-import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Section } from '@/components/ui/section';
 import { Container } from '@/components/ui/container';
+import { Check } from 'lucide-react';
 
 const WhoWeServe = () => {
   return (
@@ -24,7 +25,16 @@ const WhoWeServe = () => {
                 </div>
                 <CardTitle className="font-headline text-lg">{item.title}</CardTitle>
               </CardHeader>
-              <CardDescription className="px-6 pb-6 text-sm">{item.description}</CardDescription>
+              <CardContent className="flex-grow px-6 pb-6">
+                <ul className="space-y-2 text-left">
+                  {item.features.map((feature, index) => (
+                    <li key={index} className="flex items-start">
+                      <Check className="mr-2 mt-1 h-5 w-5 flex-shrink-0 text-primary" />
+                      <span className="text-sm text-muted-foreground">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
             </Card>
           ))}
         </div>

@@ -67,22 +67,22 @@ export const whoWeServe: WhoWeServeItem[] = [
   {
     icon: Cookie,
     title: 'Padarias e Confeitarias',
-    description: '✓ Mix completo com +800 itens ✓ Treinamento gratuito ✓ Condições especiais',
+    features: ['Mix completo com +800 itens', 'Treinamento gratuito', 'Condições especiais'],
   },
   {
     icon: ShoppingCart,
     title: 'Supermercados',
-    description: '✓ Produtos com giro garantido ✓ Apoio em merchandising ✓ Reposição automática',
+    features: ['Produtos com giro garantido', 'Apoio em merchandising', 'Reposição automática'],
   },
   {
     icon: PartyPopper,
     title: 'Buffets e Eventos',
-    description: '✓ Volumes flexíveis ✓ Entrega expressa ✓ Crédito facilitado',
+    features: ['Volumes flexíveis', 'Entrega expressa', 'Crédito facilitado'],
   },
   {
     icon: Building,
     title: 'Refeitórios Corporativos',
-    description: '✓ Contratos com preço fixo ✓ Pedidos automatizados ✓ Relatórios de consumo',
+    features: ['Contratos com preço fixo', 'Pedidos automatizados', 'Relatórios de consumo'],
   },
 ];
 
