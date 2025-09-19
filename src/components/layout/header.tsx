@@ -18,11 +18,21 @@ const Header = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
+      // For horizontal scroll, we can't just check window.scrollY > 10
+      // We'll make it always "scrolled" for the background effect.
+      setIsScrolled(true);
     };
+
+    // A small delay to allow the page to render before applying the scrolled effect.
+    const timer = setTimeout(() => handleScroll(), 100);
+    
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('scroll', handleScroll);
+    }
   }, []);
+
 
   const handleCtaClick = () => {
     openWhatsApp('Olá! Gostaria de falar com um especialista da Vitalvo Alimentos.');
@@ -50,7 +60,7 @@ const Header = () => {
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 w-full transition-all duration-300',
+        'fixed top-0 z-50 w-full transition-all duration-300',
         isScrolled ? 'bg-background/95 shadow-md backdrop-blur-sm' : 'bg-transparent'
       )}
     >
