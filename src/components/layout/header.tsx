@@ -31,6 +31,21 @@ const Header = () => {
   const handleLinkClick = () => {
     setIsOpen(false);
   };
+  
+  // Disable header links for horizontal scroll
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+     if (href.startsWith('#')) {
+       e.preventDefault();
+       // We can add logic here later to scroll to the correct horizontal section
+       const targetElement = document.getElementById(href.substring(1));
+        if (targetElement) {
+            // This is a simplified scroll, we will improve this
+             targetElement.scrollIntoView({ behavior: 'smooth' });
+        }
+       handleLinkClick();
+     }
+  };
+
 
   return (
     <header
@@ -51,6 +66,7 @@ const Header = () => {
               <Link
                 key={link.href}
                 href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className="text-sm font-medium text-foreground/80 transition-colors hover:text-primary"
               >
                 {link.label}
@@ -86,7 +102,7 @@ const Header = () => {
                 <Link
                   key={link.href}
                   href={link.href}
-                  onClick={handleLinkClick}
+                  onClick={(e) => { handleLinkClick(); handleNavClick(e, link.href);}}
                   className="block rounded-md px-3 py-2 text-base font-medium text-foreground hover:bg-secondary"
                 >
                   {link.label}

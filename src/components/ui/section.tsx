@@ -9,7 +9,7 @@ type SectionProps = {
 
 export function Section({ id, className, children }: SectionProps) {
   return (
-    <section id={id} className={cn("py-16 md:py-24", className)}>
+    <section id={id} className={cn("py-16 md:py-24 w-screen h-screen flex flex-col justify-center", className)}>
       {children}
     </section>
   );
