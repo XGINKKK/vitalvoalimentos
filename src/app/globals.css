@@ -139,5 +139,5 @@
   letter-spacing: .1em;
   animation: 
     typing 3.5s steps(66, end) forwards,
-    blink-caret .75s step-end 5;
+    blink-caret .75s step-end 10;
 }
