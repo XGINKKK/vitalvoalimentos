@@ -18,7 +18,7 @@ const Hero = () => {
 
   return (
     <section id="inicio" className="relative h-[80vh] min-h-[500px] w-full overflow-hidden">
-      <div className="animated-gradient absolute inset-0 z-0" />
+      <div className="absolute inset-0 z-0 bg-primary" />
       <div className="absolute inset-0 bg-black/30" />
       <div className="relative z-10 flex h-full items-center pb-16 md:pb-24">
         <Container>
