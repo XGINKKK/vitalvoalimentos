@@ -2,13 +2,16 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { useWhatsApp } from '@/hooks/use-whatsapp';
 import { hero } from '@/lib/constants';
 import { Container } from '@/components/ui/container';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const Hero = () => {
   const { openWhatsApp } = useWhatsApp();
+  const heroBg = PlaceHolderImages.find(p => p.id === 'hero-background');
 
   const handleCtaClick = (type: 'whatsapp' | 'form') => {
     if (type === 'whatsapp') {
@@ -18,8 +21,17 @@ const Hero = () => {
 
   return (
     <section id="inicio" className="relative h-[80vh] min-h-[500px] w-full overflow-hidden">
-      <div className="absolute inset-0 z-0 bg-primary" />
-      <div className="absolute inset-0 bg-black/30" />
+      {heroBg && (
+        <Image
+          src={heroBg.imageUrl}
+          alt={heroBg.description}
+          data-ai-hint={heroBg.imageHint}
+          fill
+          className="object-cover"
+          priority
+        />
+      )}
+      <div className="absolute inset-0 bg-black/50" />
       <div className="relative z-10 flex h-full items-center pb-16 md:pb-24">
         <Container>
           <div className="max-w-3xl text-white">
