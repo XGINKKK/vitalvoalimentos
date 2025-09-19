@@ -1,8 +1,10 @@
+import Link from 'next/link';
 import { whoWeServe } from '@/lib/constants';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Section } from '@/components/ui/section';
 import { Container } from '@/components/ui/container';
 import { Check } from 'lucide-react';
+import { Button } from '../ui/button';
 
 const WhoWeServe = () => {
   return (
@@ -23,7 +25,7 @@ const WhoWeServe = () => {
                 <div className="mb-4 rounded-full bg-primary/10 p-3">
                   <item.icon className="h-8 w-8 text-primary" />
                 </div>
-                <CardTitle className="font-headline text-lg">{item.title}</CardTitle>
+                <CardTitle className="font-headline text-xl">{item.title}</CardTitle>
               </CardHeader>
               <CardContent className="flex-grow px-6 pb-6">
                 <ul className="space-y-2 text-left">
@@ -37,6 +39,11 @@ const WhoWeServe = () => {
               </CardContent>
             </Card>
           ))}
+        </div>
+        <div className="mt-16 text-center">
+          <Button asChild size="lg">
+            <Link href="#contato">Solicite um Orçamento</Link>
+          </Button>
         </div>
       </Container>
     </Section>

@@ -1,6 +1,8 @@
+import Link from 'next/link';
 import { differentials } from '@/lib/constants';
 import { Section } from '@/components/ui/section';
 import { Container } from '@/components/ui/container';
+import { Button } from '../ui/button';
 
 const Differentials = () => {
   return (
@@ -26,6 +28,11 @@ const Differentials = () => {
               </div>
             </div>
           ))}
+        </div>
+        <div className="mt-16 text-center">
+          <Button asChild size="lg">
+            <Link href="#contato">Quero ser um Parceiro</Link>
+          </Button>
         </div>
       </Container>
     </Section>

@@ -1,6 +1,8 @@
+import Link from 'next/link';
 import { howItWorks } from '@/lib/constants';
 import { Section } from '@/components/ui/section';
 import { Container } from '@/components/ui/container';
+import { Button } from '../ui/button';
 
 const HowItWorks = () => {
   return (
@@ -29,6 +31,11 @@ const HowItWorks = () => {
               </div>
             ))}
           </div>
+        </div>
+         <div className="mt-20 text-center">
+          <Button asChild size="lg">
+            <Link href="#contato">Comece Agora</Link>
+          </Button>
         </div>
       </Container>
     </Section>

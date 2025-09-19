@@ -3,6 +3,8 @@ import { Section } from '@/components/ui/section';
 import { Container } from '@/components/ui/container';
 import { Badge } from '@/components/ui/badge';
 import { CheckCircle } from 'lucide-react';
+import { Button } from '../ui/button';
+import Link from 'next/link';
 
 const ProcessingService = () => {
   return (
@@ -13,13 +15,18 @@ const ProcessingService = () => {
           <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
             {processingService.title}
           </h2>
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div className="mt-10 grid grid-cols-1 gap-6 text-left sm:grid-cols-2">
             {processingService.bullets.map((bullet, index) => (
-              <div key={index} className="flex items-center gap-3 text-left">
+              <div key={index} className="flex items-center gap-3">
                 <CheckCircle className="h-6 w-6 flex-shrink-0 text-primary" />
                 <p className="text-lg text-muted-foreground">{bullet}</p>
               </div>
             ))}
+          </div>
+          <div className="mt-12 text-center">
+            <Button asChild size="lg">
+                <Link href="#contato">Saber Mais Sobre Fracionamento</Link>
+            </Button>
           </div>
         </div>
       </Container>

@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import {
   Carousel,
   CarouselContent,
@@ -13,6 +14,7 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Section } from '@/components/ui/section';
 import { Container } from '@/components/ui/container';
 import { Check } from 'lucide-react';
+import { Button } from '../ui/button';
 
 const ProductLines = () => {
   return (
@@ -60,6 +62,11 @@ const ProductLines = () => {
           <CarouselPrevious className="hidden sm:flex" />
           <CarouselNext className="hidden sm:flex" />
         </Carousel>
+        <div className="mt-16 text-center">
+            <Button asChild size="lg">
+                <Link href="#contato">Ver Catálogo Completo</Link>
+            </Button>
+        </div>
       </Container>
     </Section>
   );

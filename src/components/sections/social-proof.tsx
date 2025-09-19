@@ -4,6 +4,8 @@ import { Container } from '@/components/ui/container';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { Star } from 'lucide-react';
+import { Button } from '../ui/button';
+import Link from 'next/link';
 
 const SocialProof = () => {
   if (socialProof.logos.length === 0 && socialProof.testimonials.length === 0) {
@@ -57,6 +59,11 @@ const SocialProof = () => {
             </div>
           </div>
         )}
+        <div className="mt-16 text-center">
+            <Button asChild size="lg">
+                <Link href="#contato">Seja Nosso Próximo Caso de Sucesso</Link>
+            </Button>
+        </div>
       </Container>
     </Section>
   );
