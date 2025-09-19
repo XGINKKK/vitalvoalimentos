@@ -26,7 +26,7 @@ const sections = [
 ];
 
 const ContactSection = () => (
-  <Section id="contato" className="bg-secondary/50 w-screen h-screen flex flex-col justify-center">
+  <Section id="contato" className="bg-secondary/50">
     <Container>
       <div className="mx-auto max-w-2xl text-center">
         <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
@@ -42,11 +42,7 @@ const ContactSection = () => (
   </Section>
 );
 
-const FinalCtaSection = () => (
-    <div className="w-screen h-screen flex flex-col justify-center">
-        <FinalCTA/>
-    </div>
-);
+const FinalCtaSection = () => <FinalCTA/>;
 
 
 export default function Home() {
@@ -56,7 +52,9 @@ export default function Home() {
     offset: ['start start', 'end end'],
   });
 
-  const x = useTransform(scrollYProgress, [0, 1], [0, -100 * (sections.length - 1) + '%']);
+  // 7 sections + 1 contact section + 1 final cta section = 9 total
+  const totalSections = sections.length + 2; 
+  const x = useTransform(scrollYProgress, [0, 1], [0, `-${100 * (totalSections - 1)}vw`]);
 
   useEffect(() => {
     const lenis = new Lenis();
@@ -70,7 +68,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div ref={container} className="relative h-[800vh]">
+    <div ref={container} className={`relative h-[${totalSections * 100}vh]`}>
       <div className="sticky top-0 flex h-screen items-center overflow-hidden">
         <motion.div style={{ x }} className="flex">
           {sections.map(({ Component, id }) => (
@@ -78,11 +76,13 @@ export default function Home() {
               <Component />
             </div>
           ))}
+           <div className="h-screen w-screen flex items-center justify-center">
+             <ContactSection />
+           </div>
+            <div className="h-screen w-screen flex items-center justify-center">
+              <FinalCtaSection />
+            </div>
         </motion.div>
-      </div>
-       <div className='absolute bottom-0 w-full'>
-         <ContactSection />
-         <FinalCtaSection />
       </div>
     </div>
   );
