@@ -17,7 +17,7 @@ const WhoWeServe = () => {
         </div>
         <div className="mx-auto mt-16 grid max-w-none grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5">
           {whoWeServe.map((item) => (
-            <Card key={item.title} className="text-center transition-transform hover:scale-105 hover:shadow-lg">
+            <Card key={item.title} className="text-center transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50">
               <CardHeader className="items-center">
                 <div className="mb-4 rounded-full bg-primary/10 p-3">
                   <item.icon className="h-8 w-8 text-primary" />

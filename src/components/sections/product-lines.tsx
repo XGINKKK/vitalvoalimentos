@@ -18,7 +18,7 @@ const ProductLines = () => {
         </div>
         <div className="mx-auto mt-16 grid max-w-none grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {productLines.map((line) => (
-            <Card key={line.title} className="flex flex-col transition-transform duration-300 ease-in-out hover:scale-105 hover:shadow-xl">
+            <Card key={line.title} className="flex flex-col transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50">
               <CardHeader>
                 <CardTitle className="font-headline">{line.title}</CardTitle>
               </CardHeader>
