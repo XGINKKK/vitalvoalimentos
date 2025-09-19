@@ -16,8 +16,8 @@ const Differentials = () => {
         </div>
         <div className="mx-auto mt-16 grid max-w-lg gap-x-8 gap-y-10 sm:max-w-none sm:grid-cols-2 lg:grid-cols-4">
           {differentials.map((item) => (
-            <div key={item.title} className="flex flex-col items-center text-center sm:items-start sm:text-left">
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+            <div key={item.title} className="group flex flex-col items-center rounded-lg p-6 text-center transition-shadow duration-300 ease-in-out hover:shadow-xl sm:items-start sm:text-left">
+              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-transform duration-300 ease-in-out group-hover:scale-110">
                 <item.icon className="h-6 w-6" aria-hidden="true" />
               </div>
               <div className="mt-4">
