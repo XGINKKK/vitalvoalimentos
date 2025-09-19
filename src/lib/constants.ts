@@ -32,7 +32,7 @@ export const company: CompanyInfo = {
   address: 'Navegantes, Santa Catarina, Brasil',
   email: 'comercial@vitalvo.com.br',
   phone: '(47) 99962-7016',
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5547999627016',
+  whatsappNumber: '5547999627016',
 };
 
 export const seo: SeoInfo = {
