@@ -13,9 +13,14 @@ const Hero = () => {
   const { openWhatsApp } = useWhatsApp();
   const heroBg = PlaceHolderImages.find(p => p.id === 'hero-background');
 
-  const handleCtaClick = (type: 'whatsapp' | 'form') => {
+  const handleCtaClick = (type: 'whatsapp' | 'form', href: string) => {
     if (type === 'whatsapp') {
-      openWhatsApp('Olá! Gostaria de um orçamento para meu negócio.');
+      openWhatsApp('Olá! Gostaria de falar com um consultor da Vitalvo Alimentos.');
+    } else {
+      const targetElement = document.getElementById(href.substring(1));
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth' });
+      }
     }
   };
 
@@ -31,31 +36,26 @@ const Hero = () => {
           priority
         />
       )}
-      <div className="absolute inset-0 bg-black/50" />
+      <div className="absolute inset-0 bg-black/60" />
       <Container className="relative z-10">
-        <div className="max-w-3xl mx-auto text-white">
+        <div className="max-w-4xl mx-auto text-white">
           <h1 className="font-headline text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
             {hero.title}
           </h1>
           <p className="mt-6 text-lg leading-8 text-gray-200">
             {hero.subtitle}
           </p>
-          <div className="mt-10 flex items-center justify-center gap-x-6">
-            {hero.ctas.map((cta) =>
-              cta.type === 'whatsapp' ? (
-                <Button
-                  key={cta.label}
-                  size="lg"
-                  onClick={() => handleCtaClick(cta.type)}
-                >
-                  {cta.label}
-                </Button>
-              ) : (
-                <Button key={cta.label} size="lg" variant="secondary" asChild>
-                  <Link href={cta.href}>{cta.label}</Link>
-                </Button>
-              )
-            )}
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4 sm:gap-x-6">
+            {hero.ctas.map((cta) => (
+              <Button
+                key={cta.label}
+                size="lg"
+                onClick={() => handleCtaClick(cta.type, cta.href)}
+                variant={cta.type === 'form' ? 'default' : 'secondary'}
+              >
+                {cta.label}
+              </Button>
+            ))}
           </div>
         </div>
       </Container>

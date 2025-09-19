@@ -45,10 +45,16 @@ export type HowItWorksStep = {
   description: string;
 };
 
+export type Testimonial = {
+  quote: string;
+  name: string;
+  company: string;
+};
+
 export type SocialProofContent = {
   title: string;
   logos: { src: string; alt: string }[];
-  testimonials: any[];
+  testimonials: Testimonial[];
 };
 
 export type FinalCTAContent = {

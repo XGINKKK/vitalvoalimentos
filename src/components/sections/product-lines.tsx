@@ -20,11 +20,10 @@ const ProductLines = () => {
       <Container>
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
-            Nossas Linhas de Produtos
+            Portfólio Premium - Marcas Líderes do Mercado
           </h2>
           <p className="mt-4 text-lg leading-8 text-muted-foreground">
-            Um portfólio completo para suprir todas as necessidades da sua
-            operação profissional.
+            Um portfólio completo com mais de 2.000 produtos para suprir todas as necessidades da sua operação profissional.
           </p>
         </div>
 
@@ -41,7 +40,7 @@ const ProductLines = () => {
                 <div className="p-1">
                   <Card className="flex h-full flex-col transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 hover:ring-2 hover:ring-primary/50">
                     <CardHeader>
-                      <CardTitle className="font-headline">{line.title}</CardTitle>
+                      <CardTitle className="font-headline text-xl">{line.title}</CardTitle>
                     </CardHeader>
                     <CardContent className="flex-grow">
                       <ul className="space-y-2">

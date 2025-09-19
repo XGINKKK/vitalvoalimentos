@@ -13,6 +13,7 @@ import SocialProof from '@/components/sections/social-proof';
 import WhoWeServe from '@/components/sections/who-we-serve';
 import { Container } from '@/components/ui/container';
 import { Section } from '@/components/ui/section';
+import SpecialOffer from '@/components/sections/special-offer';
 
 export default function Home() {
   useEffect(() => {
@@ -33,6 +34,7 @@ export default function Home() {
       <ProductLines />
       <ProcessingService />
       <Differentials />
+      <SpecialOffer />
       <HowItWorks />
       <SocialProof />
       <Section id="contato" className="bg-secondary/50">
@@ -43,7 +45,7 @@ export default function Home() {
             </h2>
             <p className="mt-4 text-lg leading-8 text-muted-foreground">
               Preencha o formulário e nossa equipe comercial entrará em contato o
-              mais breve possível.
+              mais breve possível para enviar uma proposta ou catálogo.
             </p>
           </div>
           <ContactForm />

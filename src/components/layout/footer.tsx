@@ -14,6 +14,9 @@ const Footer = () => {
             <p className="max-w-xs text-sm text-muted-foreground">
               Soluções B2B em panificação, confeitaria e food service para o seu negócio.
             </p>
+            <p className="text-xs text-muted-foreground">
+              Certificações: ANVISA | ISO 9001 | Safe Food
+            </p>
           </div>
 
           <div className="grid grid-cols-2 gap-8 md:grid-cols-3 lg:col-span-2">
@@ -30,6 +33,11 @@ const Footer = () => {
                     </Link>
                   </li>
                 ))}
+                 <li>
+                  <a href="#" className="text-sm text-muted-foreground transition-colors hover:text-primary">
+                    Baixar Catálogo PDF
+                  </a>
+                </li>
               </ul>
             </div>
             <div>
@@ -53,6 +61,7 @@ const Footer = () => {
                 <li>{company.address}</li>
                 <li>Email: {company.email}</li>
                 <li>Telefone: {company.phone}</li>
+                <li>WhatsApp: {company.phone}</li>
               </ul>
             </div>
           </div>
@@ -62,6 +71,7 @@ const Footer = () => {
           <p>
             &copy; {new Date().getFullYear()} {company.name}. Todos os direitos reservados. CNPJ: {company.cnpj}
           </p>
+           <p className="mt-2">Desde 2010 transformando negócios no food service.</p>
         </div>
       </Container>
     </footer>
