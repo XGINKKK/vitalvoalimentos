@@ -1,6 +1,6 @@
 'use client';
 import type { Metadata } from 'next';
-import { Inter, Poppins } from 'next/font/google';
+import { Poppins, Playfair_Display } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { company, seo } from '@/lib/constants';
@@ -12,10 +12,17 @@ import { GoogleTagManager } from '@/components/gtm';
 import { useEffect } from 'react';
 import Lenis from 'lenis';
 
-const font = Poppins({
+const poppins = Poppins({
   subsets: ['latin'],
   variable: '--font-body',
-  weight: ['400', '600', '700']
+  weight: ['400', '600', '700'],
+});
+
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  variable: '--font-playfair',
+  style: 'italic',
+  weight: '400',
 });
 
 // Remove metadata export to avoid conflict with client component
@@ -65,7 +72,7 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="pt-BR" className={cn(font.variable)}>
+    <html lang="pt-BR" className={cn(poppins.variable, playfair.variable)}>
       <head>
         <title>{seo.title}</title>
         <meta name="description" content={seo.description} />

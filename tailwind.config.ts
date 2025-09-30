@@ -11,8 +11,8 @@ export default {
     extend: {
       fontFamily: {
         body: ['var(--font-body)', 'sans-serif'],
-        headline: ['Poppins', 'sans-serif'],
-        playfair: ['Playfair Display', 'serif'],
+        headline: ['var(--font-body)', 'sans-serif'],
+        playfair: ['var(--font-playfair)', 'serif'],
         code: ['monospace'],
       },
       colors: {
