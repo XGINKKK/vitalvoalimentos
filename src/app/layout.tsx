@@ -12,6 +12,7 @@ import { GoogleTagManager } from '@/components/gtm';
 import { useEffect } from 'react';
 import Lenis from 'lenis';
 import ScrollProgress from '@/components/layout/scroll-progress';
+import BackToTopButton from '@/components/back-to-top';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -105,6 +106,7 @@ export default function RootLayout({
         <Footer />
         <Toaster />
         <WhatsAppFloatingButton />
+        <BackToTopButton />
       </body>
     </html>
   );
