@@ -11,6 +11,7 @@ import WhatsAppFloatingButton from '@/components/whatsapp-floating-button';
 import { GoogleTagManager } from '@/components/gtm';
 import { useEffect } from 'react';
 import Lenis from 'lenis';
+import ScrollProgress from '@/components/layout/scroll-progress';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -98,6 +99,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <GoogleTagManager />
+        <ScrollProgress />
         <Header />
         <main>{children}</main>
         <Footer />
