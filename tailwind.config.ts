@@ -66,8 +66,9 @@ export default {
           ring: 'hsl(var(--sidebar-ring))',
         },
         coral: {
-          500: 'hsl(var(--coral-500))',
-          600: 'hsl(var(--coral-600))',
+          '400': '#FF8787',
+          '500': '#FF6B6B',
+          '600': '#EE5A52',
         },
       },
       borderRadius: {
