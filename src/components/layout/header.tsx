@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Menu, X, Phone } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 import { navLinks } from '@/lib/constants';
 import { cn } from '@/lib/utils';
@@ -13,20 +14,7 @@ import { Container } from '../ui/container';
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const { openWhatsApp } = useWhatsApp();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    
-    window.addEventListener('scroll', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    }
-  }, []);
-
 
   const handleCtaClick = () => {
     openWhatsApp('Olá! Gostaria de falar com um especialista da Vitalvo Alimentos.');
@@ -47,8 +35,7 @@ const Header = () => {
   return (
     <header
       className={cn(
-        'fixed top-0 z-50 w-full transition-all duration-300',
-        isScrolled ? 'bg-background/95 shadow-md backdrop-blur-sm' : 'bg-transparent'
+        'fixed top-0 z-50 w-full bg-background/95 shadow-md backdrop-blur-sm transition-all duration-300'
       )}
     >
       <Container>
@@ -72,9 +59,11 @@ const Header = () => {
           </nav>
 
           <div className="hidden items-center gap-4 md:flex">
-            <Button onClick={handleCtaClick}>
-              <Phone className="mr-2 h-4 w-4" /> Fale no WhatsApp
-            </Button>
+             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+              <Button onClick={handleCtaClick}>
+                <Phone className="mr-2 h-4 w-4" /> Fale no WhatsApp
+              </Button>
+            </motion.div>
           </div>
 
           <div className="flex items-center md:hidden">
