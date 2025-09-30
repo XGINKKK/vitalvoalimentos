@@ -1,6 +1,6 @@
 'use client';
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Poppins } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { company, seo } from '@/lib/constants';
@@ -12,9 +12,10 @@ import { GoogleTagManager } from '@/components/gtm';
 import { useEffect } from 'react';
 import Lenis from 'lenis';
 
-const font = Inter({
+const font = Poppins({
   subsets: ['latin'],
   variable: '--font-body',
+  weight: ['400', '600', '700']
 });
 
 // Remove metadata export to avoid conflict with client component

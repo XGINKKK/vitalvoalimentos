@@ -44,46 +44,52 @@ const Hero = () => {
         style={{ opacity }}
         className="relative z-10 flex flex-col items-center justify-center h-full text-center px-4"
       >
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <h1 className="text-6xl md:text-8xl font-bold text-white mb-4">
-            {company.name}
-          </h1>
-        </motion.div>
+        <div className="space-y-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <h1 className="font-headline text-6xl font-bold tracking-tight text-white md:text-7xl lg:text-8xl hero-title">
+              {company.name}
+            </h1>
+          </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="text-2xl md:text-3xl text-white/90 italic mb-3"
-        >
-          O Sabor que Abraça
-        </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="text-2xl italic tracking-wide text-white/90 md:text-3xl lg:text-4xl hero-tagline"
+          >
+            — O Sabor que Abraça —
+          </motion.p>
 
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="text-lg md:text-xl text-white/80 mb-12 max-w-2xl"
-        >
-          Alimentos congelados direto da fábrica para o seu negócio
-        </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-auto max-w-2xl text-lg leading-relaxed text-white/80 md:text-xl lg:text-2xl"
+          >
+            Alimentos congelados direto da fábrica para o seu negócio
+          </motion.p>
 
-        <motion.button
-          onClick={handleCtaClick}
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          whileHover={{ scale: 1.05, y: -2 }}
-          whileTap={{ scale: 0.98 }}
-          className="group relative px-10 py-4 bg-coral-500 text-white text-lg font-semibold rounded-full overflow-hidden shadow-2xl"
-        >
-          <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
-          <span className="relative z-10">Quero comprar da Vitalvo</span>
-        </motion.button>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="pt-4"
+          >
+            <motion.button
+              onClick={handleCtaClick}
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              className="group relative overflow-hidden rounded-full bg-coral-500 px-10 py-4 text-lg font-semibold text-white shadow-2xl"
+            >
+              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+              <span className="relative z-10">Quero comprar da Vitalvo</span>
+            </motion.button>
+          </motion.div>
+        </div>
 
         <motion.div
           initial={{ opacity: 0 }}
@@ -94,9 +100,9 @@ const Hero = () => {
           <motion.div
             animate={{ y: [0, 10, 0] }}
             transition={{ repeat: Infinity, duration: 1.5, ease: 'easeInOut' }}
-            className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center pt-2"
+            className="flex w-6 h-10 justify-center rounded-full border-2 border-white/50 pt-2"
           >
-            <div className="w-1 h-2 bg-white/70 rounded-full" />
+            <div className="w-1 h-2 rounded-full bg-white/70" />
           </motion.div>
         </motion.div>
       </motion.div>
