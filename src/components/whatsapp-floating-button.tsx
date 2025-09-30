@@ -35,9 +35,17 @@ const WhatsAppFloatingButton = () => {
       <Tooltip>
         <TooltipTrigger asChild>
           <motion.div
-             initial={{ scale: 0, y: 50 }}
-             animate={{ scale: 1, y: 0 }}
-             transition={{ delay: 2, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{
+              scale: [0, 1.2, 1],
+              opacity: 1,
+              rotate: [0, 360, 0],
+            }}
+            transition={{
+              delay: 2,
+              duration: 0.8,
+              ease: 'easeOut',
+            }}
             style={{
               position: 'fixed',
               bottom: '24px',
@@ -54,23 +62,27 @@ const WhatsAppFloatingButton = () => {
             >
               <motion.button
                 whileHover={{ scale: 1.15, rotate: -10 }}
-                whileTap={{ scale: 0.9 }}
-                 animate={{
-                    scale: [1, 1.05, 1],
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    repeatType: 'loop',
-                    ease: 'easeInOut',
-                  }}
+                whileTap={{ scale: 0.95 }}
+                animate={{
+                  scale: [1, 1.05, 1],
+                  boxShadow: [
+                    '0 0 0 0 rgba(255, 107, 107, 0.4)',
+                    '0 0 0 10px rgba(255, 107, 107, 0)',
+                    '0 0 0 0 rgba(255, 107, 107, 0)',
+                  ],
+                }}
+                transition={{
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
               >
                 <WhatsAppIcon />
               </motion.button>
             </Button>
           </motion.div>
         </TooltipTrigger>
-        <TooltipContent side="left">
+        <TooltipContent side="left" className="transition-all">
           <p>Fale conosco no WhatsApp!</p>
         </TooltipContent>
       </Tooltip>
