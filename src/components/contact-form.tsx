@@ -34,6 +34,7 @@ const segmentOptions = [
   { value: 'padaria', label: 'Padaria' },
   { value: 'supermercado', label: 'Supermercado' },
   { value: 'buffet/eventos', label: 'Buffet/Eventos' },
+  { value: 'confeitaria', label: 'Confeitaria' },
   { value: 'refeitorio', label: 'Refeitório Corporativo' },
   { value: 'outro', label: 'Outro' },
 ];
@@ -50,7 +51,7 @@ const ContactForm = () => {
       email: '',
       phone: '',
       cityState: '',
-      message: '',
+      message: 'Olá, gostaria de conhecer os produtos da Vitalvo.',
       consent: false,
     },
   });
@@ -201,7 +202,7 @@ const ContactForm = () => {
                 <FormLabel>Mensagem</FormLabel>
                 <FormControl>
                   <Textarea
-                    placeholder="Conte-nos sobre sua necessidade (produtos, volume, etc.)"
+                    placeholder="Sua mensagem..."
                     className="min-h-[120px]"
                     {...field}
                   />
@@ -240,7 +241,7 @@ const ContactForm = () => {
                 Enviando...
               </>
             ) : (
-              'Enviar Pedido de Orçamento'
+              'Quero conhecer os produtos'
             )}
           </Button>
         </form>

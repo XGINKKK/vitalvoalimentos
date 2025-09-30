@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { useWhatsApp } from '@/hooks/use-whatsapp';
@@ -13,19 +12,12 @@ const Hero = () => {
   const { openWhatsApp } = useWhatsApp();
   const heroBg = PlaceHolderImages.find(p => p.id === 'hero-background');
 
-  const handleCtaClick = (type: 'whatsapp' | 'form', href: string) => {
-    if (type === 'whatsapp') {
-      openWhatsApp('Olá! Gostaria de falar com um consultor da Vitalvo Alimentos.');
-    } else {
-      const targetElement = document.getElementById(href.substring(1));
-      if (targetElement) {
-        targetElement.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
+  const handleCtaClick = () => {
+    openWhatsApp('Olá! Quero comprar da Vitalvo.');
   };
 
   return (
-    <section id="inicio" className="relative h-[600px] w-full overflow-hidden flex items-center justify-center text-center">
+    <section id="inicio" className="relative h-[500px] w-full overflow-hidden flex items-center justify-center text-center">
       {heroBg && (
         <Image
           src={heroBg.imageUrl}
@@ -39,23 +31,23 @@ const Hero = () => {
       <div className="absolute inset-0 bg-black/60" />
       <Container className="relative z-10">
         <div className="max-w-4xl mx-auto text-white">
-          <h1 className="font-headline text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
+           <h1 className="font-headline text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
             {hero.title}
           </h1>
-          <p className="mt-6 text-lg leading-8 text-gray-200">
+           <p className="mt-2 text-2xl sm:text-3xl font-medium">
+            {hero.headline}
+          </p>
+          <p className="mt-6 text-lg leading-8 text-gray-200 max-w-2xl mx-auto">
             {hero.subtitle}
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4 sm:gap-x-6">
-            {hero.ctas.map((cta) => (
               <Button
-                key={cta.label}
                 size="lg"
-                onClick={() => handleCtaClick(cta.type, cta.href)}
-                variant={cta.type === 'form' ? 'default' : 'secondary'}
+                onClick={handleCtaClick}
+                variant={'default'}
               >
-                {cta.label}
+                Quero comprar da Vitalvo
               </Button>
-            ))}
           </div>
         </div>
       </Container>

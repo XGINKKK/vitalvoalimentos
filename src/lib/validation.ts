@@ -7,7 +7,7 @@ export const contactFormSchema = z.object({
   email: z.string().email({ message: 'Por favor, insira um email válido.' }),
   phone: z.string().min(10, { message: 'O telefone deve ter pelo menos 10 dígitos.' }),
   cityState: z.string().min(3, { message: 'Cidade/UF é obrigatório.' }),
-  segment: z.enum(['padaria', 'supermercado', 'buffet/eventos', 'refeitorio', 'outro'], {
+  segment: z.enum(['padaria', 'supermercado', 'buffet/eventos', 'confeitaria', 'refeitorio', 'outro'], {
     errorMap: () => ({ message: 'Por favor, selecione um segmento.' }),
   }),
   message: z.string().min(10, { message: 'A mensagem deve ter pelo menos 10 caracteres.' }),

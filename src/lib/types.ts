@@ -13,54 +13,9 @@ export type Cta = {
 
 export type HeroContent = {
   title: string;
+  headline: string;
   subtitle: string;
   ctas: Cta[];
-};
-
-export type WhoWeServeItem = {
-  icon: LucideIcon;
-  title: string;
-  features: string[];
-};
-
-export type ProductLineItem = {
-  title: string;
-  items: string[];
-};
-
-export type ProcessingServiceContent = {
-  title: string;
-  bullets: string[];
-};
-
-export type DifferentialItem = {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-};
-
-export type HowItWorksStep = {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-};
-
-export type Testimonial = {
-  quote: string;
-  name: string;
-  company: string;
-};
-
-export type SocialProofContent = {
-  title: string;
-  logos: { src: string; alt: string }[];
-  testimonials: Testimonial[];
-};
-
-export type FinalCTAContent = {
-  title: string;
-  subtitle: string;
-  buttons: Cta[];
 };
 
 export type CompanyInfo = {
