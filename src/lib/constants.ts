@@ -24,7 +24,7 @@ export const seo: SeoInfo = {
 };
 
 export const navLinks: NavLink[] = [
-  { label: 'Quem Somos', href: '#sobre' },
+  { label: 'Quem Somos', href: '#quem-somos' },
   { label: 'Produtos', href: '#produtos' },
   { label: 'Clientes', href: '#clientes' },
   { label: 'Como Chegar', href: '#como-chegar' },
