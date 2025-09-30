@@ -1,6 +1,4 @@
 'use client';
-import { useEffect } from 'react';
-import Lenis from 'lenis';
 
 import ContactForm from '@/components/contact-form';
 import Hero from '@/components/sections/hero';
@@ -13,17 +11,6 @@ import WorkWithUs from '@/components/sections/work-with-us';
 import HowToGet from '@/components/sections/how-to-get';
 
 export default function Home() {
-  useEffect(() => {
-    const lenis = new Lenis();
-
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
-  }, []);
-
   return (
     <>
       <Hero />
