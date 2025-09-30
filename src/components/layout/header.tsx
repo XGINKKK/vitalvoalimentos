@@ -37,43 +37,45 @@ const Header = () => {
       )}
     >
       <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-        <motion.div
-          whileHover={{ scale: 1.05 }}
-          className="flex items-center gap-3 cursor-pointer"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        >
-          <h2 className={cn(
-            'text-2xl font-bold transition-colors duration-300',
-            isScrolled ? 'text-gray-900' : 'text-white'
-          )}>
-            {company.name}
-          </h2>
-          <span className={cn(
-            'text-sm italic transition-colors duration-300',
-            isScrolled ? 'text-gray-600' : 'text-white/80'
-          )}>
-            O Sabor que Abraça
-          </span>
-        </motion.div>
+        <div className="flex items-center gap-8">
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            className="flex items-center gap-3 cursor-pointer"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          >
+            <h2 className={cn(
+              'text-2xl font-bold transition-colors duration-300',
+              isScrolled ? 'text-gray-900' : 'text-white'
+            )}>
+              {company.name}
+            </h2>
+            <span className={cn(
+              'text-sm italic transition-colors duration-300',
+              isScrolled ? 'text-gray-600' : 'text-white/80'
+            )}>
+              O Sabor que Abraça
+            </span>
+          </motion.div>
 
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((item, i) => (
-            <motion.a
-              key={item.href}
-              href={item.href}
-              onClick={(e) => handleLinkClick(e, item.href)}
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 * i, duration: 0.5 }}
-              className={cn(
-                'relative group text-sm font-medium transition-colors duration-300',
-                isScrolled ? 'text-gray-700' : 'text-white'
-              )}
-            >
-              {item.label}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-coral-600 group-hover:w-full transition-all duration-300" />
-            </motion.a>
-          ))}
+          <div className="hidden md:flex items-center gap-8">
+            {navLinks.map((item, i) => (
+              <motion.a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => handleLinkClick(e, item.href)}
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 * i, duration: 0.5 }}
+                className={cn(
+                  'relative group text-sm font-medium transition-colors duration-300',
+                  isScrolled ? 'text-gray-700' : 'text-white'
+                )}
+              >
+                {item.label}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-coral-600 group-hover:w-full transition-all duration-300" />
+              </motion.a>
+            ))}
+          </div>
         </div>
 
         <motion.a
