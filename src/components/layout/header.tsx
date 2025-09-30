@@ -14,7 +14,16 @@ import { Container } from '../ui/container';
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { openWhatsApp } = useWhatsApp();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const handleCtaClick = () => {
     openWhatsApp('Olá! Gostaria de falar com um especialista da Vitalvo Alimentos.');
@@ -35,13 +44,14 @@ const Header = () => {
   return (
     <header
       className={cn(
-        'fixed top-0 z-50 w-full bg-background/95 shadow-md backdrop-blur-sm transition-all duration-300'
+        'fixed top-0 z-50 w-full transition-all duration-300',
+        scrolled ? 'bg-background/95 shadow-md backdrop-blur-sm' : 'bg-transparent'
       )}
     >
       <Container>
         <div className="flex h-20 items-center justify-between">
           <Link href="/" onClick={(e) => handleLinkClick(e, '/')}>
-            <Logo />
+            <Logo className={cn(scrolled ? 'text-foreground' : 'text-white')} />
             <span className="sr-only">Vitalvo Alimentos - Início</span>
           </Link>
 
@@ -51,7 +61,10 @@ const Header = () => {
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
-                className="text-sm font-medium text-foreground/80 transition-colors hover:text-primary"
+                className={cn(
+                  'text-sm font-medium transition-colors hover:text-primary',
+                  scrolled ? 'text-foreground/80' : 'text-white/90 hover:text-white'
+                )}
               >
                 {link.label}
               </Link>
@@ -60,7 +73,7 @@ const Header = () => {
 
           <div className="hidden items-center gap-4 md:flex">
              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Button onClick={handleCtaClick}>
+              <Button onClick={handleCtaClick} variant={scrolled ? 'default' : 'secondary'}>
                 <Phone className="mr-2 h-4 w-4" /> Fale no WhatsApp
               </Button>
             </motion.div>
@@ -72,6 +85,7 @@ const Header = () => {
               size="icon"
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Abrir menu"
+              className={cn(!scrolled && 'text-white hover:bg-white/10 hover:text-white')}
             >
               {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </Button>

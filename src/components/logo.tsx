@@ -7,10 +7,10 @@ type LogoProps = {
 
 const Logo = ({ className }: LogoProps) => (
   <div className={cn('flex flex-col items-start', className)}>
-    <span className="text-xl font-bold font-headline text-foreground">
+    <span className="text-xl font-bold font-headline text-current">
       Vitalvo Alimentos
     </span>
-    <span className="text-sm font-medium text-muted-foreground -mt-1">
+    <span className="text-sm font-medium text-current/80 -mt-1">
       O Sabor que Abraça
     </span>
   </div>
