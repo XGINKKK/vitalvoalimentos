@@ -95,9 +95,8 @@ const ContactForm = () => {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Nome Completo</FormLabel>
                   <FormControl>
-                    <Input placeholder="Seu nome" {...field} />
+                    <Input label="Nome Completo" placeholder="Seu nome" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -108,9 +107,8 @@ const ContactForm = () => {
               name="company"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Empresa</FormLabel>
                   <FormControl>
-                    <Input placeholder="Nome da sua empresa" {...field} />
+                    <Input label="Empresa" placeholder="Nome da sua empresa" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -121,9 +119,8 @@ const ContactForm = () => {
               name="cnpj"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>CNPJ (Opcional)</FormLabel>
                   <FormControl>
-                    <Input placeholder="00.000.000/0000-00" {...field} />
+                    <Input label="CNPJ (Opcional)" placeholder="00.000.000/0000-00" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -134,9 +131,8 @@ const ContactForm = () => {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>E-mail</FormLabel>
                   <FormControl>
-                    <Input type="email" placeholder="seu@email.com" {...field} />
+                    <Input label="E-mail" type="email" placeholder="seu@email.com" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -147,9 +143,8 @@ const ContactForm = () => {
               name="phone"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Telefone / WhatsApp</FormLabel>
                   <FormControl>
-                    <Input type="tel" placeholder="(00) 00000-0000" {...field} />
+                    <Input label="Telefone / WhatsApp" type="tel" placeholder="(00) 00000-0000" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -160,9 +155,8 @@ const ContactForm = () => {
               name="cityState"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Cidade / UF</FormLabel>
                   <FormControl>
-                    <Input placeholder="Ex: Navegantes / SC" {...field} />
+                    <Input label="Cidade / UF" placeholder="Ex: Navegantes / SC" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

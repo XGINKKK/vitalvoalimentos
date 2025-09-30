@@ -1,5 +1,3 @@
-// Prioritize leads based on segment or message context using an LLM to identify high-quality prospects.
-
 'use server';
 
 /**
@@ -15,7 +13,7 @@ import {z} from 'genkit';
 
 const PrioritizeLeadInputSchema = z.object({
   segment: z
-    .enum(['padaria', 'supermercado', 'buffet/eventos', 'refeitorio', 'outro'])
+    .enum(['padaria', 'supermercado', 'buffet/eventos', 'confeitaria', 'refeitorio', 'outro'])
     .optional()
     .describe('The segment of the lead.'),
   message: z.string().optional().describe('The initial message from the lead.'),
@@ -53,7 +51,7 @@ const prioritizeLeadPrompt = ai.definePrompt({
   output: {schema: PrioritizeLeadOutputSchema},
   prompt: `You are an AI assistant that helps sales representatives prioritize incoming leads.
 
-You will receive a lead with a segment (padaria, supermercado, buffet/eventos, refeitorio, outro) and/or an initial message.
+You will receive a lead with a segment (padaria, supermercado, buffet/eventos, confeitaria, refeitorio, outro) and/or an initial message.
 
 Based on the segment and/or message, you will determine a priority score (1-10, higher is better), a reason for the score, and whether the lead is qualified or not.
 
