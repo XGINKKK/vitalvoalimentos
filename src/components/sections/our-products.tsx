@@ -24,13 +24,14 @@ const OurProducts = () => {
     };
 
     const itemVariants = {
-        hidden: { opacity: 0, y: 20 },
+        hidden: { opacity: 0, y: 40, scale: 0.95 },
         visible: {
             opacity: 1,
             y: 0,
+            scale: 1,
             transition: {
-                duration: 0.5,
-                ease: 'easeOut',
+                duration: 0.8,
+                ease: [0.22, 1, 0.36, 1],
             },
         },
     };
@@ -45,7 +46,7 @@ const OurProducts = () => {
             viewport={{ once: true, amount: 0.5 }}
             variants={{
                 hidden: { opacity: 0, y: 20 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+                visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
             }}
         >
           <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
@@ -61,11 +62,10 @@ const OurProducts = () => {
         >
           {products.map((item) => (
             <motion.div key={item.title} variants={itemVariants}>
-              <Card className="group flex h-full flex-col text-center transition-all duration-300 ease-in-out hover:-translate-y-2 hover:shadow-xl">
+              <Card className="group flex h-full flex-col text-center transition-all duration-300 ease-in-out hover:-translate-y-2.5 hover:shadow-2xl">
                 <CardHeader className="items-center">
                   <motion.div
-                    className="mb-4 rounded-full bg-primary/10 p-3 text-primary"
-                    whileHover={{ scale: 1.1 }}
+                    className="mb-4 rounded-full bg-primary/10 p-3 text-primary transition-transform duration-300 ease-in-out group-hover:scale-110"
                   >
                     {item.icon}
                   </motion.div>

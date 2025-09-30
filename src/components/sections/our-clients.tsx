@@ -17,7 +17,8 @@ const OurClients = () => {
         hidden: {},
         visible: {
             transition: {
-                staggerChildren: 0.1,
+                staggerChildren: 0.08,
+                delayChildren: 0.3
             },
         },
     };
@@ -44,7 +45,7 @@ const OurClients = () => {
             viewport={{ once: true, amount: 0.5 }}
             variants={{
                 hidden: { opacity: 0, y: 20 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
+                visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
             }}
         >
           <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">

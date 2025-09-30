@@ -35,15 +35,9 @@ const WhatsAppFloatingButton = () => {
       <Tooltip>
         <TooltipTrigger asChild>
           <motion.div
-            animate={{
-              scale: [1, 1.1, 1],
-            }}
-            transition={{
-              duration: 1.5,
-              repeat: Infinity,
-              repeatType: 'loop',
-              ease: 'easeInOut',
-            }}
+             initial={{ scale: 0, y: 50 }}
+             animate={{ scale: 1, y: 0 }}
+             transition={{ delay: 2, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             style={{
               position: 'fixed',
               bottom: '24px',
@@ -59,8 +53,17 @@ const WhatsAppFloatingButton = () => {
               asChild
             >
               <motion.button
-                whileHover={{ scale: 1.1, rotate: 10 }}
+                whileHover={{ scale: 1.15, rotate: -10 }}
                 whileTap={{ scale: 0.9 }}
+                 animate={{
+                    scale: [1, 1.05, 1],
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    repeatType: 'loop',
+                    ease: 'easeInOut',
+                  }}
               >
                 <WhatsAppIcon />
               </motion.button>
