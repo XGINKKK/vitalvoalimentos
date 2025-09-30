@@ -3,9 +3,8 @@ import Link from 'next/link';
 import { company, navLinks } from '@/lib/constants';
 import Logo from '@/components/logo';
 import { Container } from '@/components/ui/container';
-import { Facebook, Instagram, Phone } from 'lucide-react';
-import { Button } from '../ui/button';
-import { useWhatsApp } from '@/hooks/use-whatsapp';
+import { Facebook, Instagram, Heart } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const WhatsAppIcon = () => (
   <svg
@@ -22,18 +21,16 @@ const WhatsAppIcon = () => (
 
 
 const Footer = () => {
-  const { openWhatsApp } = useWhatsApp();
   const socialLinks = [
-    { name: 'WhatsApp', icon: <WhatsAppIcon />, href: `https://wa.me/${company.whatsappNumber}` },
-    { name: 'Instagram', icon: <Instagram size={20} />, href: '#' },
-    { name: 'Facebook', icon: <Facebook size={20} />, href: '#' },
+    { name: 'WhatsApp', icon: <WhatsAppIcon />, href: `https://wa.me/${company.whatsappNumber}`, colorClass: 'hover:text-green-500' },
+    { name: 'Instagram', icon: <Instagram size={20} />, href: '#', colorClass: 'hover:text-pink-500' },
+    { name: 'Facebook', icon: <Facebook size={20} />, href: '#', colorClass: 'hover:text-blue-600' },
   ];
 
   return (
     <footer className="bg-gray-900 text-white">
       <Container className="py-16 sm:py-20">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
-          {/* Col 1: Logo e Descrição */}
           <div className="space-y-4">
             <Logo className="text-white" />
             <p className="max-w-xs text-sm text-gray-400">
@@ -41,7 +38,6 @@ const Footer = () => {
             </p>
           </div>
 
-          {/* Col 2: Links Rápidos */}
           <div>
             <p className="font-semibold text-white">Links Rápidos</p>
             <ul className="mt-4 space-y-2">
@@ -58,12 +54,11 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Col 3: Contato */}
           <div>
             <p className="font-semibold text-white">Fale com a gente</p>
             <ul className="mt-4 space-y-3 text-sm text-gray-400">
               <li className='flex items-center gap-2'>
-                <Phone size={16} />
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-phone"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                 <span>{company.phone}</span>
               </li>
                <li className='break-all'>
@@ -73,28 +68,39 @@ const Footer = () => {
             </ul>
           </div>
 
-           {/* Col 4: Redes Sociais */}
            <div>
             <p className="font-semibold text-white">Siga-nos</p>
             <div className="mt-4 flex items-center space-x-4">
                {socialLinks.map((social) => (
-                <a
+                <motion.a
                   key={social.name}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.name}
-                  className="text-gray-400 transition-transform hover:text-coral-500 hover:scale-110"
+                  whileHover={{ scale: 1.2, rotate: 5 }}
+                  whileTap={{ scale: 0.9 }}
+                  className={`text-gray-400 transition-colors ${social.colorClass}`}
                 >
                   {social.icon}
-                </a>
+                </motion.a>
               ))}
             </div>
           </div>
         </div>
 
         <div className="mt-16 border-t border-gray-800 pt-8 text-center text-sm text-gray-500">
-          <p>
+          <p className='flex items-center justify-center gap-1.5'>
+            Feito com 
+            <motion.span
+              animate={{ scale: [1, 1.2, 1] }}
+              transition={{ repeat: Infinity, duration: 1.5, ease: 'easeInOut' }}
+            >
+              <Heart size={14} className="text-coral-500 fill-current" />
+            </motion.span>
+            pela Vitalvo Alimentos.
+          </p>
+          <p className="mt-1">
             &copy; {new Date().getFullYear()} {company.name}. Todos os direitos reservados. CNPJ: {company.cnpj}
           </p>
         </div>
