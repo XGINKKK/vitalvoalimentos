@@ -65,6 +65,10 @@ export default {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))',
         },
+        coral: {
+          500: 'hsl(var(--coral-500))',
+          600: 'hsl(var(--coral-600))',
+        },
       },
       borderRadius: {
         lg: 'var(--radius)',

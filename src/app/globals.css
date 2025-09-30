@@ -54,6 +54,9 @@
     --sidebar-accent-foreground: 222 47% 11%;
     --sidebar-border: 40 5% 85%;
     --sidebar-ring: 8 76% 61%;
+
+    --coral-500: 8 100% 66%; /* #FF6B6B */
+    --coral-600: 3 85% 63%; /* #EE5A52 */
   }
 
   .dark {
@@ -108,5 +111,8 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }

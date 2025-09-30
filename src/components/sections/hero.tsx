@@ -1,114 +1,105 @@
 'use client';
 
-import React from 'react';
-import Image from 'next/image';
+import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Button } from '@/components/ui/button';
 import { useWhatsApp } from '@/hooks/use-whatsapp';
-import { hero } from '@/lib/constants';
-import { Container } from '@/components/ui/container';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { company } from '@/lib/constants';
 
 const Hero = () => {
   const { openWhatsApp } = useWhatsApp();
-  const heroBg = PlaceHolderImages.find(p => p.id === 'hero-background');
+  const heroBg = PlaceHolderImages.find((p) => p.id === 'hero-background');
+  const ref = useRef(null);
 
   const { scrollYProgress } = useScroll({
-    target: React.useRef(null),
+    target: ref,
     offset: ['start start', 'end start'],
   });
+
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '50%']);
+  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
 
   const handleCtaClick = () => {
-    openWhatsApp('Olá! Quero comprar da Vitalvo.');
-  };
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-        ease: 'easeOut',
-      },
-    },
+    openWhatsApp(`Olá, gostaria de comprar da Vitalvo.`);
   };
 
   return (
-    <section id="inicio" className="relative h-[500px] w-full overflow-hidden">
-      <div className="absolute inset-0">
-        {heroBg && (
-          <motion.div style={{ y }} className="relative h-full w-full">
-            <Image
-              src={heroBg.imageUrl}
-              alt={heroBg.description}
-              data-ai-hint={heroBg.imageHint}
-              fill
-              className="object-cover"
-              priority
-            />
-          </motion.div>
-        )}
-        <div className="absolute inset-0 bg-black/60" />
-      </div>
-      <Container className="relative z-10 flex h-full items-center justify-center text-center">
+    <section ref={ref} id="inicio" className="relative h-screen w-full overflow-hidden">
+      {heroBg && (
+        <motion.div style={{ y, scale }} className="absolute inset-0 z-0">
+          <div
+            className="w-full h-full bg-cover bg-center"
+            style={{
+              backgroundImage: `url(${heroBg.imageUrl})`,
+              filter: 'brightness(0.7)',
+            }}
+            data-ai-hint={heroBg.imageHint}
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/60" />
+        </motion.div>
+      )}
+
+      <motion.div
+        style={{ opacity }}
+        className="relative z-10 flex flex-col items-center justify-center h-full text-center px-4"
+      >
         <motion.div
-          className="max-w-4xl mx-auto text-white"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
         >
-          <motion.h1
-            className="font-headline text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl"
-            variants={itemVariants}
-          >
-            {hero.title}
-          </motion.h1>
-          <motion.p
-            className="mt-2 text-2xl sm:text-3xl font-medium"
-            variants={itemVariants}
-          >
-            {hero.headline}
-          </motion.p>
-          <motion.p
-            className="mt-6 text-lg leading-8 text-gray-200 max-w-2xl mx-auto"
-            variants={itemVariants}
-          >
-            {hero.subtitle}
-          </motion.p>
+          <h1 className="text-6xl md:text-8xl font-bold text-white mb-4">
+            {company.name}
+          </h1>
+        </motion.div>
+
+        <motion.p
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          className="text-2xl md:text-3xl text-white/90 italic mb-3"
+        >
+          O Sabor que Abraça
+        </motion.p>
+
+        <motion.p
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="text-lg md:text-xl text-white/80 mb-12 max-w-2xl"
+        >
+          Alimentos congelados direto da fábrica para o seu negócio
+        </motion.p>
+
+        <motion.button
+          onClick={handleCtaClick}
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          whileHover={{ scale: 1.05, y: -2 }}
+          whileTap={{ scale: 0.98 }}
+          className="group relative px-10 py-4 bg-coral-500 text-white text-lg font-semibold rounded-full overflow-hidden shadow-2xl"
+        >
+          <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
+          <span className="relative z-10">Quero comprar da Vitalvo</span>
+        </motion.button>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.5, duration: 1 }}
+          className="absolute bottom-10"
+        >
           <motion.div
-            className="mt-10 flex flex-wrap items-center justify-center gap-4 sm:gap-x-6"
-            variants={itemVariants}
+            animate={{ y: [0, 10, 0] }}
+            transition={{ repeat: Infinity, duration: 1.5, ease: 'easeInOut' }}
+            className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center pt-2"
           >
-            <Button
-              asChild
-              size="lg"
-              variant={'default'}
-              className="transition-transform duration-300 ease-out"
-            >
-              <motion.button
-                onClick={handleCtaClick}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                transition={{ duration: 0.2 }}
-              >
-                Quero comprar da Vitalvo
-              </motion.button>
-            </Button>
+            <div className="w-1 h-2 bg-white/70 rounded-full" />
           </motion.div>
         </motion.div>
-      </Container>
+      </motion.div>
     </section>
   );
 };
