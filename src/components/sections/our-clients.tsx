@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Section } from '@/components/ui/section';
 import { Container } from '@/components/ui/container';
 import { Check } from 'lucide-react';
+import ScrollReveal from '../animations/ScrollReveal';
 
 const clients = [
     'Padaria',
@@ -38,22 +39,17 @@ const OurClients = () => {
   return (
     <Section id="clientes">
       <Container>
-        <motion.div 
-            className="mx-auto max-w-3xl text-center"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.5 }}
-            variants={{
-                hidden: { opacity: 0, y: 20 },
-                visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
-            }}
-        >
-          <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
-            Pra quem a gente vende
-          </h2>
-          <p className="mt-6 text-lg leading-8 text-muted-foreground">
-            Se você tem um desses negócios, a Vitalvo é pra você:
-          </p>
+        <div className="mx-auto max-w-3xl text-center">
+            <ScrollReveal>
+                <h2 className="font-headline text-3xl font-bold tracking-tight sm:text-4xl">
+                    Pra quem a gente vende
+                </h2>
+            </ScrollReveal>
+            <ScrollReveal delay={0.1}>
+              <p className="mt-6 text-lg leading-8 text-muted-foreground">
+                Se você tem um desses negócios, a Vitalvo é pra você:
+              </p>
+            </ScrollReveal>
           <motion.div 
             className="mt-8 grid grid-cols-1 gap-x-6 gap-y-4 text-left sm:grid-cols-2 lg:max-w-xl lg:mx-auto"
             initial="hidden"
@@ -68,10 +64,12 @@ const OurClients = () => {
                  </motion.div>
              ))}
           </motion.div>
+          <ScrollReveal delay={0.2}>
            <p className="mt-8 text-lg leading-8 text-muted-foreground">
             A gente entrega produto de qualidade, pronto pra você revender ou usar no dia a dia do seu estabelecimento.
           </p>
-        </motion.div>
+          </ScrollReveal>
+        </div>
       </Container>
     </Section>
   );
