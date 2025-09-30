@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { useWhatsApp } from '@/hooks/use-whatsapp';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { company } from '@/lib/constants';
+import Image from 'next/image';
 
 const Hero = () => {
   const { openWhatsApp } = useWhatsApp();
@@ -28,10 +29,13 @@ const Hero = () => {
     <section ref={ref} id="inicio" className="relative h-screen w-full overflow-hidden">
       {heroBg && (
         <motion.div style={{ y, scale }} className="absolute inset-0 z-0">
-          <div
-            className="w-full h-full bg-cover bg-center"
+          <Image
+            src={heroBg.imageUrl}
+            alt={heroBg.description}
+            fill
+            priority
+            className="object-cover"
             style={{
-              backgroundImage: `url(${heroBg.imageUrl})`,
               filter: 'brightness(0.7)',
             }}
             data-ai-hint={heroBg.imageHint}
